@@ -857,9 +857,9 @@ export async function fetchAboutContent(): Promise<AboutContent> {
         missionText: a.mission_text || a.missionText || INITIAL_ABOUT_CONTENT.missionText,
         coreValuesTitle: a.core_values_title || a.coreValuesTitle || INITIAL_ABOUT_CONTENT.coreValuesTitle,
         coreValuesText: a.core_values_text || a.coreValuesText || INITIAL_ABOUT_CONTENT.coreValuesText,
-        heroPhoto: (a.hero_photo || a.heroPhoto) && !(a.hero_photo || a.heroPhoto).startsWith('/assets/images/')
+        heroPhoto: (a.hero_photo || a.heroPhoto) && !(a.hero_photo || a.heroPhoto).startsWith('/assets/images/') && (a.hero_photo || a.heroPhoto) !== '/about_surveyor.jpg'
           ? (a.hero_photo || a.heroPhoto)
-          : '/about_surveyor.jpg',
+          : INITIAL_ABOUT_CONTENT.heroPhoto,
         yearsExperience: a.years_experience || a.yearsExperience || INITIAL_ABOUT_CONTENT.yearsExperience,
         yearsSubtitle: a.years_subtitle || a.yearsSubtitle || INITIAL_ABOUT_CONTENT.yearsSubtitle,
         secretariatAddress: a.secretariat_address || a.secretariatAddress || INITIAL_ABOUT_CONTENT.secretariatAddress,
@@ -877,7 +877,13 @@ export async function fetchAboutContent(): Promise<AboutContent> {
 
   try {
     const cached = typeof window !== 'undefined' && window.localStorage ? localStorage.getItem('appsn_about_cache') : null;
-    if (cached) return JSON.parse(cached);
+    if (cached) {
+      const parsed = JSON.parse(cached) as AboutContent;
+      if (!parsed.heroPhoto || parsed.heroPhoto.startsWith('/assets/images/') || parsed.heroPhoto === '/about_surveyor.jpg') {
+        parsed.heroPhoto = INITIAL_ABOUT_CONTENT.heroPhoto;
+      }
+      return parsed;
+    }
   } catch (e) {}
 
   return INITIAL_ABOUT_CONTENT;

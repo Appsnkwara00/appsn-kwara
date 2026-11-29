@@ -1,6 +1,5 @@
 import React from 'react';
 import { EXECUTIVE_COMMITTEE, INITIAL_ABOUT_CONTENT } from '../data';
-import defaultAboutSurveyorPhoto from '../assets/images/appsn_about_surveyors_1790027112897.jpg';
 import { AboutContent, Executive } from '../types';
 import { 
   ShieldCheck, 
@@ -33,9 +32,10 @@ export default function AboutSection({
   executives
 }: AboutSectionProps) {
   const content = aboutContent || INITIAL_ABOUT_CONTENT;
-  const photo = content.heroPhoto && !content.heroPhoto.startsWith('/assets/images/')
+  const defaultAboutPhoto = '/assets/aistudio/unnamed__7__b09836f6.jpg';
+  const photo = content.heroPhoto && !content.heroPhoto.startsWith('/assets/images/') && content.heroPhoto !== '/about_surveyor.jpg'
     ? content.heroPhoto
-    : (defaultAboutSurveyorPhoto || '/about_surveyor.jpg');
+    : defaultAboutPhoto;
 
   const displayExecs = executives && executives.length > 0
     ? [...executives].sort((a, b) => a.display_order - b.display_order).map(e => ({
@@ -60,14 +60,14 @@ export default function AboutSection({
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-slate-50 aspect-[4/3.8] bg-slate-100 group">
                 <img
                   src={photo}
-                  alt="APPSN Kwara professional surveyors conducting field survey"
+                  alt="APPSN Kwara professional surveyors in the field with surveying equipment"
                   onError={(e) => {
                     const target = e.target as HTMLImageElement;
-                    if (target.src !== defaultAboutSurveyorPhoto) {
-                      target.src = defaultAboutSurveyorPhoto || '/about_surveyor.jpg';
+                    if (!target.src.endsWith(defaultAboutPhoto)) {
+                      target.src = defaultAboutPhoto;
                     }
                   }}
-                  className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-700"
+                  className="w-full h-full object-cover object-center group-hover:scale-103 transition-transform duration-700"
                   referrerPolicy="no-referrer"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-40" />
