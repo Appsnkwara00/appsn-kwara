@@ -1,7 +1,6 @@
 import React from 'react';
 import { Search, MapPin, ArrowRight, ShieldCheck, Users, Globe, Building2 } from 'lucide-react';
 import { KWARA_LGAS } from '../data';
-import heroSurveyorImage from '../assets/images/surveyor_hero_photo_1789567929216.jpg';
 
 interface HeroProps {
   searchQuery: string;
@@ -59,9 +58,9 @@ export default function Hero({
             }}
           >
             <img
-              src={heroSurveyorImage}
-              alt="APPSN Kwara registered land surveyor conducting field survey with total station"
-              className="w-full h-full object-cover object-[78%_center] lg:object-[72%_center]"
+              src="/assets/aistudio/images__14__11eb1ad3.jpg"
+              alt="APPSN Kwara registered land surveyors operating total stations at sunset"
+              className="w-full h-full object-cover object-[70%_center] lg:object-[68%_center]"
               referrerPolicy="no-referrer"
             />
 
