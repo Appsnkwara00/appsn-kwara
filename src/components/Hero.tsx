@@ -1,6 +1,29 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Search, MapPin, ArrowRight, ShieldCheck, Users, Globe, Building2 } from 'lucide-react';
 import { KWARA_LGAS } from '../data';
+
+const HERO_CAROUSEL_IMAGES = [
+  {
+    src: '/assets/aistudio/images__14__11eb1ad3.jpg',
+    alt: 'APPSN Kwara registered land surveyors operating total stations at sunset',
+    positionClass: 'object-[70%_center] lg:object-[68%_center]'
+  },
+  {
+    src: '/assets/aistudio/images__13__2fddf67b.jpg',
+    alt: 'Registered surveyors conducting field measurements with optical surveying level',
+    positionClass: 'object-[42%_25%] lg:object-[40%_25%]'
+  },
+  {
+    src: '/assets/aistudio/images__12__ff875479.jpg',
+    alt: 'APPSN Kwara land surveying GNSS base station and tripods in the field',
+    positionClass: 'object-[45%_62%]'
+  },
+  {
+    src: '/assets/aistudio/unnamed__7__b09836f6.jpg',
+    alt: 'APPSN Kwara surveyors collaborating on site with total station and GNSS gear',
+    positionClass: 'object-[60%_35%]'
+  }
+];
 
 interface HeroProps {
   searchQuery: string;
@@ -37,6 +60,15 @@ export default function Hero({
   headline = "Find a Registered Surveyor in Kwara",
   subtitle = "Connect with verified and registered practising surveyors across Kwara State. Get professional support for your land, property and construction needs."
 }: HeroProps) {
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % HERO_CAROUSEL_IMAGES.length);
+    }, 6000);
+    return () => window.clearInterval(timer);
+  }, []);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     onSearch();
@@ -57,12 +89,18 @@ export default function Hero({
               maskImage: 'radial-gradient(ellipse 95% 90% at 75% 50%, black 40%, rgba(0,0,0,0.85) 60%, rgba(0,0,0,0.35) 78%, rgba(0,0,0,0.05) 90%, transparent 100%)'
             }}
           >
-            <img
-              src="/assets/aistudio/images__14__11eb1ad3.jpg"
-              alt="APPSN Kwara registered land surveyors operating total stations at sunset"
-              className="w-full h-full object-cover object-[70%_center] lg:object-[68%_center]"
-              referrerPolicy="no-referrer"
-            />
+            {HERO_CAROUSEL_IMAGES.map((image, idx) => (
+              <img
+                key={image.src}
+                src={image.src}
+                alt={image.alt}
+                aria-hidden={idx !== activeSlide}
+                className={`absolute inset-0 w-full h-full object-cover ${image.positionClass} transition-opacity duration-1000 ease-in-out ${
+                  idx === activeSlide ? 'opacity-100' : 'opacity-0'
+                }`}
+                referrerPolicy="no-referrer"
+              />
+            ))}
 
             {/* Organic Cream Overlays for Natural Feathered Dissolve into #FAF9F5 */}
             {/* 1. Curved radial blend from center-left towards the photograph */}
