@@ -15,9 +15,12 @@ export default function Navbar({
   setView, 
   onQuickSearchClick,
   logoUrl = '/logo.png',
-  branchName = 'APPSN Kwara'
+  branchName = 'APPSN Kwara State'
 }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const displayBranchName = !branchName || branchName.trim().toLowerCase() === 'appsn kwara state branch'
+    ? 'APPSN Kwara State'
+    : branchName;
 
   const navItems = [
     { id: 'home', label: 'Home' },
@@ -52,19 +55,19 @@ export default function Navbar({
   return (
     <nav className="bg-white/95 backdrop-blur-md border-b border-slate-200/70 sticky top-0 z-50 transition-all shadow-xs" id="appsn-navbar">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-20 items-center">
+        <div className="flex justify-between h-20 items-center lg:gap-6 xl:gap-10">
           
           {/* Logo & Brand Identity */}
           <a 
             href="/home"
-            className="flex items-center gap-3 cursor-pointer group select-none" 
+            className="flex items-center gap-2.5 xl:gap-3 cursor-pointer group select-none shrink-0 lg:mr-6 xl:mr-10" 
             onClick={(e) => {
               e.preventDefault();
               handleNavClick('home');
             }}
             id="nav-logo-brand"
           >
-            <div className="relative flex items-center justify-center w-12 h-12 shrink-0 group-hover:scale-105 transition-transform duration-300">
+            <div className="relative flex items-center justify-center w-11 h-11 xl:w-12 xl:h-12 shrink-0 group-hover:scale-105 transition-transform duration-300">
               <img 
                 src={logoUrl || "/logo.png"} 
                 alt="APPSN Kwara State Official Seal" 
@@ -73,17 +76,14 @@ export default function Navbar({
               />
             </div>
             <div>
-              <span className="text-lg font-extrabold text-[#0D3829] tracking-tight block leading-tight font-serif">
-                {branchName}
-              </span>
-              <span className="text-[8.5px] uppercase tracking-wider text-slate-500 font-semibold block leading-tight mt-0.5">
-                ASSOCIATION OF PRIVATE PRACTICING SURVEYORS OF NIGERIA, KWARA STATE
+              <span className="text-base xl:text-lg font-extrabold text-[#0D3829] tracking-tight block leading-tight font-serif whitespace-nowrap">
+                {displayBranchName}
               </span>
             </div>
           </a>
 
           {/* Center Navigation Links (Desktop) */}
-          <div className="hidden lg:flex items-center gap-6 text-sm font-medium">
+          <div className="hidden lg:flex items-center gap-4 xl:gap-6 text-sm font-medium whitespace-nowrap">
             {navItems.map((item) => {
               const isActive = currentView === item.id || (item.id === 'directory' && currentView === 'directory');
               return (
@@ -95,7 +95,7 @@ export default function Navbar({
                     e.preventDefault();
                     handleNavClick(item.id);
                   }}
-                  className={`transition-colors py-2 px-1 relative cursor-pointer text-[13.5px] inline-block ${
+                  className={`transition-colors py-2 px-0.5 xl:px-1 relative cursor-pointer text-[13px] xl:text-[13.5px] inline-block ${
                     isActive
                       ? 'text-[#0D3829] font-bold'
                       : 'text-slate-600 hover:text-[#0D3829]'
@@ -103,7 +103,7 @@ export default function Navbar({
                 >
                   {item.label}
                   {isActive && (
-                    <span className="absolute bottom-0 left-1 right-1 h-0.5 bg-[#0D3829] rounded-full animate-in fade-in duration-200" />
+                    <span className="absolute bottom-0 left-0.5 right-0.5 xl:left-1 xl:right-1 h-0.5 bg-[#0D3829] rounded-full animate-in fade-in duration-200" />
                   )}
                 </a>
               );
@@ -111,7 +111,7 @@ export default function Navbar({
           </div>
 
           {/* Right Action Buttons */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden md:flex items-center gap-2 xl:gap-3 shrink-0">
             {/* Quick Search */}
             <button
               id="nav-search-btn"
@@ -143,7 +143,7 @@ export default function Navbar({
                 e.preventDefault();
                 handleNavClick('directory');
               }}
-              className="flex items-center gap-2 bg-[#0B251D] hover:bg-[#071913] active:scale-95 text-white text-xs font-semibold px-4.5 py-2.5 rounded-full shadow-xs hover:shadow-md hover:shadow-emerald-950/20 transition-all duration-300 cursor-pointer group relative overflow-hidden"
+              className="flex items-center gap-2 bg-[#0B251D] hover:bg-[#071913] active:scale-95 text-white text-xs font-semibold px-4 xl:px-4.5 py-2.5 rounded-full shadow-xs hover:shadow-md hover:shadow-emerald-950/20 transition-all duration-300 cursor-pointer group relative overflow-hidden whitespace-nowrap"
             >
               <span className="relative z-10">Find Surveyor</span>
               <ArrowRight className="w-3.5 h-3.5 text-emerald-300 group-hover:translate-x-1 transition-transform duration-300 relative z-10" />

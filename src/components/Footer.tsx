@@ -152,13 +152,6 @@ export default function Footer({
                 </a>
               </div>
             </div>
-
-            {/* Script Slogan */}
-            <div className="pt-2">
-              <span className="font-script text-2xl text-emerald-200/90 block leading-tight">
-                Accurate Surveys. Better Decisions.
-              </span>
-            </div>
           </div>
 
         </div>

@@ -250,28 +250,9 @@ export default function Hero({
 
             </div>
 
-            {/* Right Column: Handwritten Script & Location Tag (5 cols) */}
-            <div className="lg:col-span-5 relative mt-6 lg:mt-0 flex flex-col items-center lg:items-end justify-between min-h-[160px] sm:min-h-[220px] lg:min-h-[420px] pointer-events-none">
+            {/* Right Column: Location Tag (5 cols) */}
+            <div className="lg:col-span-5 relative mt-6 lg:mt-0 flex flex-col items-center lg:items-end justify-end min-h-[120px] sm:min-h-[160px] lg:min-h-[420px] pointer-events-none">
               
-              {/* Cursive Handwriting Script: "Accurate Surveys. Better Decisions." */}
-              {/* Shifted towards top right with high contrast & visibility against image backdrop */}
-              <div className="w-full text-center lg:text-right pr-0 lg:pr-2 xl:pr-4 -mt-2 lg:-mt-10 select-none animate-float-delayed">
-                <div className="inline-block relative">
-                  {/* Subtle soft backdrop glow for crisp legibility over sky/trees */}
-                  <div className="absolute -inset-2 bg-white/40 backdrop-blur-[2px] rounded-2xl -rotate-1 pointer-events-none -z-10 shadow-xs" />
-                  
-                  <span 
-                    className="font-['Caveat',cursive] text-3xl sm:text-4xl lg:text-[42px] xl:text-[46px] text-slate-900 tracking-tight block leading-[1.1] -rotate-2 transform font-extrabold"
-                    style={{
-                      textShadow: '0 1px 3px rgba(255,255,255,0.9), 0 2px 10px rgba(255,255,255,0.7), 0 0 1px rgba(0,0,0,0.4)'
-                    }}
-                  >
-                    Accurate Surveys.<br />
-                    <span className="text-[#0B251D]">Better Decisions.</span>
-                  </span>
-                </div>
-              </div>
-
               {/* Floating Location Tag (Pill) anchored elegantly with gentle float animation */}
               <div className="mt-auto pointer-events-auto animate-float">
                 <div 
