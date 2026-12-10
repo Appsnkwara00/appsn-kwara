@@ -15,12 +15,9 @@ export default function Navbar({
   setView, 
   onQuickSearchClick,
   logoUrl = '/logo.png',
-  branchName = 'APPSN Kwara State'
+  branchName = 'APPSN Kwara State Branch'
 }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const displayBranchName = !branchName || branchName.trim().toLowerCase() === 'appsn kwara state branch'
-    ? 'APPSN Kwara State'
-    : branchName;
 
   const navItems = [
     { id: 'home', label: 'Home' },
@@ -60,14 +57,14 @@ export default function Navbar({
           {/* Logo & Brand Identity */}
           <a 
             href="/home"
-            className="flex items-center gap-2.5 xl:gap-3 cursor-pointer group select-none shrink-0 lg:mr-6 xl:mr-10" 
+            className="flex items-center gap-2.5 xl:gap-3 cursor-pointer group select-none shrink-0 lg:mr-5 xl:mr-8" 
             onClick={(e) => {
               e.preventDefault();
               handleNavClick('home');
             }}
             id="nav-logo-brand"
           >
-            <div className="relative flex items-center justify-center w-11 h-11 xl:w-12 xl:h-12 shrink-0 group-hover:scale-105 transition-transform duration-300">
+            <div className="relative flex items-center justify-center w-14 h-14 xl:w-16 xl:h-16 shrink-0 group-hover:scale-105 transition-transform duration-300">
               <img 
                 src={logoUrl || "/logo.png"} 
                 alt="APPSN Kwara State Official Seal" 
@@ -75,15 +72,18 @@ export default function Navbar({
                 referrerPolicy="no-referrer"
               />
             </div>
-            <div>
-              <span className="text-base xl:text-lg font-extrabold text-[#0D3829] tracking-tight block leading-tight font-serif whitespace-nowrap">
-                {displayBranchName}
+            <div className="min-w-0">
+              <span className="text-[15px] xl:text-[17px] font-extrabold text-[#0D3829] tracking-tight block leading-tight font-serif whitespace-nowrap">
+                {branchName || 'APPSN Kwara State Branch'}
+              </span>
+              <span className="text-[7.5px] xl:text-[8px] uppercase tracking-wider text-slate-500 font-semibold block leading-[1.2] mt-0.5 max-w-[195px] xl:max-w-[230px]">
+                ASSOCIATION OF PRIVATE PRACTICING SURVEYORS OF NIGERIA, KWARA STATE
               </span>
             </div>
           </a>
 
           {/* Center Navigation Links (Desktop) */}
-          <div className="hidden lg:flex items-center gap-4 xl:gap-6 text-sm font-medium whitespace-nowrap">
+          <div className="hidden lg:flex items-center gap-3.5 xl:gap-6 text-sm font-medium whitespace-nowrap">
             {navItems.map((item) => {
               const isActive = currentView === item.id || (item.id === 'directory' && currentView === 'directory');
               return (
@@ -95,7 +95,7 @@ export default function Navbar({
                     e.preventDefault();
                     handleNavClick(item.id);
                   }}
-                  className={`transition-colors py-2 px-0.5 xl:px-1 relative cursor-pointer text-[13px] xl:text-[13.5px] inline-block ${
+                  className={`transition-colors py-2 px-0.5 xl:px-1 relative cursor-pointer text-[12.5px] xl:text-[13.5px] inline-block ${
                     isActive
                       ? 'text-[#0D3829] font-bold'
                       : 'text-slate-600 hover:text-[#0D3829]'
